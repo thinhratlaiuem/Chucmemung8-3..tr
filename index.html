@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Chúc Mừng 8/3 Mẹ 💐</title>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+font-family:Arial;
+text-align:center;
+color:white;
+
+/* nền từ Google Drive */
+background:url("https://drive.google.com/uc?export=view&id=1DFUD7YRNnNZ-_cRegreGbe-vCGvbfnod");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+}
+
+/* lớp tối nhẹ để chữ dễ đọc */
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.35);
+z-index:-1;
+}
+
+h1{
+margin-top:120px;
+font-size:28px;
+text-shadow:2px 2px 6px #000;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:12px;
+margin:10px;
+cursor:pointer;
+}
+
+#yes{
+background:#ff4d6d;
+color:white;
+position:absolute;
+z-index:2;
+}
+
+#no{
+background:#4CAF50;
+color:white;
+position:absolute;
+left:55%;
+top:60%;
+z-index:1;
+}
+
+#msg{
+margin-top:20px;
+font-size:22px;
+display:none;
+text-shadow:2px 2px 5px #000;
+}
+
+.fall{
+position:absolute;
+top:-50px;
+font-size:24px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-50px);}
+100%{transform:translateY(110vh);}
+}
+
+#card{
+display:none;
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+text-align:center;
+padding-top:30vh;
+font-size:32px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>
+Chúc mẹ mùng 8/3 mãi xinh đẹp nhé 💐<br>
+Con gửi mẹ 500k tiêu vặt nhé 😼
+</h1>
+
+<button id="yes">A. Mẹ xin 😄</button>
+<button id="no">B. Thôi, con giữ đi 🫶</button>
+
+<div id="msg">Con biết mà… mẹ thế nào cũng chọn B 😼</div>
+
+<div id="card">
+💐 Chúc mẹ mùng 8/3 thật nhiều niềm vui 💐<br><br>
+Luôn xinh đẹp, mạnh khỏe và hạnh phúc ❤️<br><br>
+Con yêu mẹ rất nhiều!
+</div>
+
+<script>
+
+const yes = document.getElementById("yes")
+const no = document.getElementById("no")
+const msg = document.getElementById("msg")
+
+let clickCount = 0
+let speed = 120
+
+function moveButton(){
+
+let x = Math.random()*(window.innerWidth-120)
+let y = Math.random()*(window.innerHeight-60)
+
+yes.style.left = x + "px"
+yes.style.top = y + "px"
+
+}
+
+moveButton()
+
+document.addEventListener("mousemove",(e)=>{
+
+let rect = yes.getBoundingClientRect()
+
+let distance = Math.hypot(
+e.clientX-(rect.left+rect.width/2),
+e.clientY-(rect.top+rect.height/2)
+)
+
+if(distance < speed){
+moveButton()
+}
+
+})
+
+yes.addEventListener("click",(e)=>{
+
+e.preventDefault()
+
+clickCount++
+moveButton()
+
+speed += 10
+
+if(clickCount >= 20){
+msg.style.display="block"
+}
+
+})
+
+function createFall(){
+
+let el=document.createElement("div")
+el.className="fall"
+
+el.innerHTML=Math.random()>0.5?"🌸":"💖"
+
+el.style.left=Math.random()*100+"%"
+el.style.animationDuration=(3+Math.random()*5)+"s"
+
+document.body.appendChild(el)
+
+setTimeout(()=>{
+el.remove()
+},8000)
+
+}
+
+setInterval(createFall,300)
+
+no.onclick=()=>{
+
+for(let i=0;i<150;i++){
+
+let f=document.createElement("div")
+
+f.innerHTML=Math.random()>0.5?"🌸":"💖"
+
+f.style.position="absolute"
+f.style.left=window.innerWidth/2+"px"
+f.style.top=window.innerHeight/2+"px"
+f.style.fontSize="30px"
+
+document.body.appendChild(f)
+
+let x=(Math.random()-0.5)*1200
+let y=(Math.random()-0.5)*1200
+
+f.animate([
+{transform:"translate(0,0)",opacity:1},
+{transform:`translate(${x}px,${y}px)`,opacity:0}
+],{
+duration:2000
+})
+
+}
+
+setTimeout(()=>{
+document.getElementById("card").style.display="block"
+},1200)
+
+}
+
+</script>
+
+</body>
+</html>
